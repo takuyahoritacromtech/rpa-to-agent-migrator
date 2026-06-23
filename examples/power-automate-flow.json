@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "rpa-migrator/1",
+  "source": "power-automate",
+  "name": "Monthly invoice processing",
+  "trigger": {
+    "id": "trigger",
+    "type": "When_a_file_is_created",
+    "inputs": { "folder": "/Inbox/invoices" }
+  },
+  "actions": {
+    "Get_file_content": {
+      "type": "Get_file_content",
+      "inputs": { "path": "@triggerBody()?.path" },
+      "runAfter": {}
+    },
+    "Extract_invoice": {
+      "type": "AI_Builder_ExtractInvoice",
+      "inputs": { "image": "@body('Get_file_content')" },
+      "runAfter": { "Get_file_content": ["Succeeded"] }
+    },
+    "Enter_into_legacy_app": {
+      "type": "UIFlow_Desktop",
+      "inputs": { "app": "C:/legacy/AcctEntry.exe", "clicks": [{ "x": 412, "y": 233 }] },
+      "runAfter": { "Extract_invoice": ["Succeeded"] }
+    },
+    "Update_ledger": {
+      "type": "Excel_RunScript",
+      "inputs": { "script": "AppendInvoiceRow" },
+      "runAfter": { "Extract_invoice": ["Succeeded"] }
+    },
+    "Post_to_SAP": {
+      "type": "SAP_GuiScripting",
+      "inputs": { "tcode": "FB60" },
+      "runAfter": { "Update_ledger": ["Succeeded"] }
+    },
+    "Approve_payment": {
+      "type": "Start_and_wait_for_an_approval",
+      "inputs": { "approver": "finance@corp.example" },
+      "runAfter": { "Enter_into_legacy_app": ["Succeeded"], "Post_to_SAP": ["Succeeded"] }
+    },
+    "Notify_team": {
+      "type": "Send_an_email",
+      "inputs": { "to": "team@corp.example" },
+      "runAfter": { "Approve_payment": ["Succeeded"] }
+    }
+  }
+}

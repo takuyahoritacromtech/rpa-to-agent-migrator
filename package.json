@@ -1,0 +1,66 @@
+{
+  "name": "rpa-to-agent-migrator",
+  "version": "0.1.0",
+  "description": "Parse an existing RPA workflow (Power Automate / WinActor-style JSON) and generate a dependency-ordered migration plan to an AI-agent tool/action design — flagging the steps that can't be auto-migrated. Deterministic, no API key.",
+  "type": "module",
+  "license": "MIT",
+  "author": "takuyahoritacromtech",
+  "keywords": [
+    "rpa",
+    "ai-agent",
+    "migration",
+    "power-automate",
+    "winactor",
+    "automation",
+    "workflow",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
+  "bin": {
+    "rpa-migrate": "dist/cli/index.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli/index.ts",
+    "demo": "tsx scripts/demo.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm run test"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^26.0.0",
+    "@vitest/coverage-v8": "^3.2.6",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.4",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.62.0",
+    "vitest": "^3.2.6"
+  }
+}

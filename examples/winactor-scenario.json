@@ -1,0 +1,11 @@
+{
+  "source": "winactor",
+  "name": "Daily report download",
+  "trigger": { "id": "start", "type": "Schedule_Daily" },
+  "steps": [
+    { "id": "fetch_report", "type": "HTTP", "inputs": { "url": "https://portal.example/report" }, "dependsOn": [] },
+    { "id": "extract_table", "type": "OCR_Extract", "inputs": {}, "dependsOn": ["fetch_report"] },
+    { "id": "click_export", "type": "UI_Click", "inputs": { "x": 100, "y": 200 }, "dependsOn": ["extract_table"] },
+    { "id": "email_report", "type": "Send_an_email", "inputs": { "to": "ops@corp.example" }, "dependsOn": ["click_export"] }
+  ]
+}
